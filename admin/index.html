@@ -5,16 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Admin · Tortas Tec</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <style>
 :root{--bg:#F7F7F8;--card:#fff;--ln:#E7E7EA;--ln2:#EFEFF2;--tx:#101114;--mu:#6B6F76;--ac:#DA291C;--ac2:#B71F14;--yel:#FFC72C;--ok:#12805C;--okbg:#E6F5EF;--bad:#C0261B;--badbg:#FDECEA;--r:10px;--sh:0 1px 2px rgba(16,17,20,.05),0 1px 1px rgba(16,17,20,.03)}
 *{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}
-body{font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased;min-height:100vh}
+body{font:14px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased;min-height:100vh}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.mono{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace}
 /* login */
 #login{min-height:100svh;display:grid;place-items:center;padding:20px}
 .lg{width:100%;max-width:380px;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:28px;box-shadow:0 12px 40px -12px rgba(16,17,20,.12)}
@@ -116,7 +115,7 @@ tbody tr:hover{background:#FBFBFC}tr.dim td:not(.keep){opacity:.55}
 .seg>button{border:1px solid var(--ln);background:#fff;border-radius:99px;padding:6px 12px;font-weight:500;font-size:13px;box-shadow:var(--sh)}.seg>button i{font-style:normal;color:var(--mu);margin-left:4px;font-size:12px}
 .seg>button.on{background:#101114;color:#fff;border-color:#101114}.seg>button.on i{color:#bbb}.hide{display:none!important}.cus{display:inline-flex;gap:6px;margin-left:8px;align-items:center}.cus .in{width:auto}
 .dl{color:var(--mu)}.dl.up{color:var(--ok)}.dl.dn{color:var(--bad)}
-#cht{width:100%;height:auto}#cht .bar{fill:var(--ac);transition:fill .12s;pointer-events:none}#cht .bar.hv{fill:#101114}.ax{font:11px Inter,sans-serif;fill:#8B8F96}
+#cht{width:100%;height:auto}#cht .bar{fill:var(--ac);transition:fill .12s;pointer-events:none}#cht .bar.hv{fill:#101114}.ax{font:11px -apple-system,"SF Pro Text",system-ui,sans-serif;fill:#8B8F96}
 .bar2{height:5px;background:#F1F1F4;border-radius:9px;margin-top:6px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--ac);border-radius:9px}
 .pill.st-new{background:#FFF4D6;color:#8A5A00}.pill.st-confirmed{background:#E8F0FE;color:#1E4FBF}.pill.st-preparing{background:#FFE9DB;color:#B04A00}.pill.st-ready{background:#E6F5EF;color:#0B6B4D}.pill.st-delivered{background:#12805C;color:#fff}.pill.st-cancelled{background:#F1F1F4;color:#6B6F76;text-decoration:line-through}
 tr.clk{cursor:pointer}.nbox{margin-top:12px;background:#FBFBFC;border:1px solid var(--ln2);border-radius:8px;padding:10px 12px}
