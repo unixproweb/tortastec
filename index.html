@@ -140,6 +140,7 @@ body.ready .pl{width:1.4em}
 .dk svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
 .dk span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dk:active{transform:scale(.94)}
+@media(max-width:480px){#dock .dbar{padding:4px 2px calc(6px + env(safe-area-inset-bottom,0px))}.dk{padding:8px 0 4px;min-height:52px}.dk svg{width:23px;height:23px}}
 .dk.on{color:#fff}.dk.on svg{stroke:var(--yel);fill:rgba(255,199,44,.22);transform:translateY(-1px)}
 .fw{background:var(--dk);padding:10svh 18px calc(40px + env(safe-area-inset-bottom,0px))}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--yel)}
@@ -294,7 +295,7 @@ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)documen
 let vidReady=false;
 function build(){
 if(!LOADED){$("#dock").innerHTML="";$("#cats").innerHTML=LERR?'<div class="ldm"><div><p>No pudimos cargar el menú.</p><button id="retry">Reintentar</button></div></div>':'<div class="ldm"><div><p>Cargando menú…</p></div></div>';const r=$("#retry");if(r)r.onclick=()=>{LERR=false;build();loadMenu()};return}
-$("#dock").innerHTML='<div class="dbar">'+CATS.map(([c,n,d,s],i)=>`<button class="dk${i?"":" on"}" data-c="${c}" aria-label="${esc(s)}"><svg viewBox="0 0 24 24">${dki(s)}</svg><span>${esc(s)}</span></button>`).join("")+'<button class="dk" id="basket" aria-label="Ver pedido"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 01-1.5 1.3H7.7a1.5 1.5 0 01-1.5-1.3L5 8z"/><path d="M9 8V7a3 3 0 016 0v1"/></svg><span>Pedido</span><b id="badge" data-n="0">0</b></button></div>';update(true);
+$("#dock").innerHTML='<div class="dbar">'+CATS.filter(([c,n,d,s])=>!/comb/i.test(c+" "+s)).map(([c,n,d,s],i)=>`<button class="dk${i?"":" on"}" data-c="${c}" aria-label="${esc(s)}"><svg viewBox="0 0 24 24">${dki(s)}</svg><span>${esc(s)}</span></button>`).join("")+'<button class="dk" id="basket" aria-label="Ver pedido"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 01-1.5 1.3H7.7a1.5 1.5 0 01-1.5-1.3L5 8z"/><path d="M9 8V7a3 3 0 016 0v1"/></svg><span>Pedido</span><b id="badge" data-n="0">0</b></button></div>';update(true);
 $("#cats").innerHTML=CATS.map(([c,n,d],ci)=>{const its=ITEMS.map((it,k)=>[it,k]).filter(([it])=>it.c===c);
 if(!its.length)return"";
 const rows=its.map(([it,k],j)=>{pq[k]=1;const ctl=`<div class="ctl"><div class="qty"><button data-d="-1" aria-label="Menos">−</button><b class="qn">1</b><button data-d="1" aria-label="Más">+</button></div><button class="add">Agregar al pedido</button>${perso(it)?'<button class="cus">Personalizar</button>':""}</div>`;
